@@ -185,6 +185,7 @@ package and the command stay `autoxgb`.
   source-map-js). Code is reformatted for black 26's stable style.
 
 ### Fixed
+- AutoEncoder rejects a max_categories that is not an integer >= 1 instead of failing during fit or silently target encoding every categorical column.
 - Store feature ranges as Python floats so scaling suggestions for integer columns can be saved as JSON (#471).
 - HyperparameterOptimizer rejects an n_trials that is not a positive integer when it is created, matching AutoXGBTrainer, instead of failing after the study with "No trials are completed yet".
 - `WalkForwardValidator.validate()` adds cross-fold `_mean` and `_std` to `overall_metrics` for every metric in the fold table, so `rmsse`, `bias` and `r2` are summarised too (#454).
